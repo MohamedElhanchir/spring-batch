@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: batch
+  datasource:
+    url: jdbc:postgresql://localhost:5432/batch-file
+    driver-class-name: org.postgresql.Driver
+    username: mohamed      # change selon ton utilisateur PostgreSQL
+    password: 1234  # change selon ton mot de passe
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  batch:
+    jdbc:
+      initialize-schema: always  # crée automatiquement les tables Spring Batch
+    job:
+      enabled: false             # on lance les jobs manuellement
+server:
+  port: 8080
